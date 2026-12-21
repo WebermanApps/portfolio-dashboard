@@ -1,40 +1,40 @@
 {
- "updated": "Oct 20, 2026, 12:44 PM ICT",
- "status": "Active. Taxes are the top priority; CPA authorization forms signed; still waiting on the CPA.",
+ "updated": "Dec 21, 2026, 12:31 PM ICT",
+ "status": "Active (Folio). Bank and card statements are complete Aug through mid-Dec 2026; spending categorized with Pre-Move (US) vs. Thailand split; portfolio valued at Fri Dec 18 close.",
  "lanes": [
   {
    "name": "Portfolio",
    "icon": "chart",
-   "status": "In Progress",
-   "note": "Live: holdings, allocation, moving averages and key news.",
+   "status": "Done",
+   "note": "Updated to Fri Dec 18 close (Sep share counts; fresh Schwab/Kraken export optional).",
    "slug": "portfolio"
   },
   {
    "name": "Spending",
    "icon": "receipt",
    "status": "Done",
-   "note": "Live: monthly totals, categories, merchants, work vs personal.",
+   "note": "May through mid-Dec 2026 categorized with Pre-Move (US) vs. Thailand split.",
    "slug": "spending"
   },
   {
-   "name": "Cards And Bills",
+   "name": "Cards and Bills",
    "icon": "card",
    "status": "In Progress",
-   "note": "Due-date alerts live; autopay watch open.",
+   "note": "Dec/Jan due dates updated from latest statements; subscription cleanup queued.",
    "slug": "bills"
   },
   {
    "name": "Taxes",
    "icon": "doc",
    "status": "Waiting on Max",
-   "note": "Federal e-sign forms filed; still waiting on the CPA.",
+   "note": "CPA items tracked privately; tax vault organized.",
    "slug": "taxes"
   },
   {
    "name": "Rentals Finance",
    "icon": "house",
-   "status": "Waiting on Max",
-   "note": "Equity agreement terms need Max's answers.",
+   "status": "In Progress",
+   "note": "Wickfield mortgage & services tracked; loan screenshots optional.",
    "slug": "rentals"
   },
   {
@@ -47,93 +47,96 @@
  ],
  "open": [
   {
-   "t": "Verify research pack sources before CPA use",
-   "s": "In Progress"
+   "t": "Confirm Pre-Move (US) to Thailand cutoff date (set to Jul 28, 2026)",
+   "s": "Waiting on Max"
   },
   {
-   "t": "Rental vault close-out",
-   "s": "In Progress"
+   "t": "Review large items (Wise car purchase, PNC LOC draws, Venmo payees)",
+   "s": "Waiting on Max"
   },
   {
-   "t": "Identify incoming transfers",
+   "t": "Upload fresh Schwab Roth CSV and Kraken screenshot to update unit counts",
+   "s": "Waiting on Max"
+  },
+  {
+   "t": "Pick first subscription to cancel or downgrade from cleanup list",
+   "s": "Waiting on Max"
+  },
+  {
+   "t": "Grab loan screenshots (Shellpoint/Newrez, SNB HELOC) when convenient",
    "s": "In Progress"
   }
  ],
  "recent": [
-  "Oct 15 Morning Report (late) and close-of-night check: Ready To Swipe kit refresh, Routines updated",
-  "Ready To Swipe shelf with five ready decks; Morning Report only; Routines at the bottom",
-  "Icon row for dashboards; Routines section grouped by area",
-  "Audit fixes: Share in header corner, bottom tabs removed",
-  "Folio Dashboard Deck picks applied (one skip carried)",
-  "Federal e-sign forms for the CPA filed in the tax vault",
-  "Dashboards as an icon row; Routines section grouped by area",
-  "R63 Decks To Finish pin + public report.json",
-  "Layout picks applied: one-line report, decisions under it, compact rows",
-  "My Apps row moved to the top"
+  "Dec 21: Updated Finance Review (Dec 18 close + May\u2013mid-Dec categorized spending) and Folio Dashboard",
+  "Dec 21: Filed Chase Amazon Prime Visa Nov 16 \u2013 Dec 15 (completes Oct/Nov bank & card coverage)",
+  "Dec 16: Filed all missing Aug \u2013 mid-Dec bank and card statements (September fully complete)",
+  "Dec 16: Renamed Portfolio agent to Folio (Machan OK)",
+  "Oct 27: Standing rules locked \u2014 unpaused with all routines kept paused"
  ],
  "routines": [
   {
    "name": "Morning Report On Dashboard",
    "group": "Reports",
    "schedule_plain": "Daily At 4:43 AM ICT",
-   "status": "on",
-   "last_run": "Today 4:46 AM (failed; posted late)"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "200-Day Watchlist Buy Signals",
    "group": "Markets",
    "schedule_plain": "Tue To Sat At 8:27 AM ICT",
-   "status": "on",
-   "last_run": "Today 8:27 AM"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Roth And Kraken Cost-Basis Reminder",
    "group": "Markets",
    "schedule_plain": "Mondays At 8:56 AM ICT",
-   "status": "on",
-   "last_run": "Oct 12, 8:56 AM"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Sunday Portfolio Review",
    "group": "Markets",
    "schedule_plain": "Sundays At 9:01 AM ICT",
-   "status": "on",
-   "last_run": "Not Run Yet"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Card Due Alerts",
    "group": "Bills & Statements",
    "schedule_plain": "Daily At 7:58 AM ICT",
-   "status": "on",
-   "last_run": "Today 8:07 AM"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Card Category Leftovers Reminder",
    "group": "Bills & Statements",
    "schedule_plain": "Mondays At 8:46 AM ICT",
-   "status": "on",
-   "last_run": "Oct 12, 8:52 AM"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Monthly Statement Upload Nudge",
    "group": "Bills & Statements",
    "schedule_plain": "2nd Of Each Month At 9:08 AM ICT",
-   "status": "on",
-   "last_run": "Oct 2, 9:15 AM"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Monthly Finance Statements Review",
    "group": "Bills & Statements",
    "schedule_plain": "5th Of Each Month At 9:02 AM ICT",
-   "status": "on",
-   "last_run": "Oct 5, 9:05 AM"
+   "status": "paused",
+   "last_run": "Paused"
   },
   {
    "name": "Mellow Wood Rent Check",
    "group": "Property",
    "schedule_plain": "2nd Of Each Month At 8:39 AM ICT",
-   "status": "on",
-   "last_run": "Not Run Yet"
+   "status": "paused",
+   "last_run": "Paused"
   }
  ],
  "links": [
@@ -161,186 +164,81 @@
  ],
  "bills": [
   {
-   "name": "Mellow Wood Rent In",
-   "date": "2026-10-01",
-   "est": false,
-   "kind": "rent",
-   "source": "net-worth/mellow-money-gate.md"
-  },
-  {
-   "name": "Wickfield Mortgage (Newrez)",
-   "date": "2026-10-01",
-   "est": false,
-   "kind": "loan",
-   "source": "../folio-property/wickfield/mortgage-profile.md"
-  },
-  {
-   "name": "Wickfield Rent In",
-   "date": "2026-10-01",
-   "est": false,
-   "kind": "rent",
-   "source": "../folio-property/wickfield/wickfield-lease-2573-extract.txt (rent due 1st of month)"
-  },
-  {
-   "name": "Cap One Venture X",
-   "date": "2026-10-02",
-   "est": false,
-   "kind": "card",
-   "source": "credit-cards/capital-one/account-profile.json"
-  },
-  {
-   "name": "Cap One Biz Venture X",
-   "date": "2026-10-05",
-   "est": false,
-   "kind": "card",
-   "source": "credit-cards/capital-one-business/account-profile.json"
-  },
-  {
-   "name": "Wickfield HELOC (SNB)",
-   "date": "2026-10-05",
-   "est": false,
-   "kind": "loan",
-   "source": "banking/snb-wickfield-heloc/account-profile.json"
-  },
-  {
-   "name": "PNC Business Line Of Credit",
-   "date": "2026-10-06",
-   "est": false,
-   "kind": "loan",
-   "source": "banking/pnc-business-loc/account-profile.json"
-  },
-  {
-   "name": "Chase Amazon Prime",
-   "date": "2026-10-12",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/chase/account-profile.json (last stated due 2026-09-12)"
-  },
-  {
-   "name": "Amex Delta Platinum",
-   "date": "2026-10-13",
-   "est": false,
-   "kind": "card",
-   "source": "credit-cards/amex-delta-platinum/account-profile.json"
-  },
-  {
-   "name": "Amex Business Platinum",
-   "date": "2026-10-16",
-   "est": false,
-   "kind": "card",
-   "source": "credit-cards/amex-business-platinum/account-profile.json"
-  },
-  {
-   "name": "Mellow Wood Loan (All-in-One)",
-   "date": "2026-10-21",
-   "est": true,
-   "kind": "loan",
-   "source": "../folio-property/mellow-wood/all-in-one-profile.json (first payment due 2026-09-21)"
-  },
-  {
    "name": "Apple Card",
-   "date": "2026-10-31",
-   "est": false,
-   "kind": "card",
-   "source": "credit-cards/apple-card/account-profile.json"
-  },
-  {
-   "name": "Mellow Wood Rent In",
-   "date": "2026-11-01",
-   "est": true,
-   "kind": "rent",
-   "source": "net-worth/mellow-money-gate.md (lease term Oct 1 2026 to Sep 30 2027)"
-  },
-  {
-   "name": "Wickfield Mortgage (Newrez)",
-   "date": "2026-11-01",
-   "est": true,
-   "kind": "loan",
-   "source": "../folio-property/wickfield/mortgage-profile.md"
-  },
-  {
-   "name": "Wickfield Rent In",
-   "date": "2026-11-01",
-   "est": false,
-   "kind": "rent",
-   "source": "../folio-property/wickfield/wickfield-lease-2573-extract.txt (rent due 1st of month)"
-  },
-  {
-   "name": "Cap One Venture X",
-   "date": "2026-11-02",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/capital-one/account-profile.json"
-  },
-  {
-   "name": "Cap One Biz Venture X",
-   "date": "2026-11-05",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/capital-one-business/account-profile.json"
-  },
-  {
-   "name": "Wickfield HELOC (SNB)",
-   "date": "2026-11-05",
-   "est": true,
-   "kind": "loan",
-   "source": "banking/snb-wickfield-heloc/account-profile.json"
-  },
-  {
-   "name": "PNC Business Line Of Credit",
-   "date": "2026-11-06",
-   "est": true,
-   "kind": "loan",
-   "source": "banking/pnc-business-loc/account-profile.json"
-  },
-  {
-   "name": "Chase Amazon Prime",
-   "date": "2026-11-12",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/chase/account-profile.json (last stated due 2026-09-12)"
-  },
-  {
-   "name": "Amex Delta Platinum",
-   "date": "2026-11-13",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/amex-delta-platinum/account-profile.json"
-  },
-  {
-   "name": "Amex Business Platinum",
-   "date": "2026-11-16",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/amex-business-platinum/account-profile.json"
-  },
-  {
-   "name": "Mellow Wood Loan (All-in-One)",
-   "date": "2026-11-21",
-   "est": true,
-   "kind": "loan",
-   "source": "../folio-property/mellow-wood/all-in-one-profile.json (first payment due 2026-09-21)"
-  },
-  {
-   "name": "Apple Card",
-   "date": "2026-11-30",
-   "est": true,
-   "kind": "card",
-   "source": "credit-cards/apple-card/account-profile.json"
-  },
-  {
-   "name": "Wickfield Hazard Insurance (Escrowed)",
-   "date": "2026-12-20",
-   "est": false,
-   "kind": "ins",
-   "source": "insurance/INVENTORY.md"
-  },
-  {
-   "name": "Wickfield Township Tax (Escrowed)",
    "date": "2026-12-31",
    "est": false,
-   "kind": "tax",
-   "source": "../folio-property/wickfield/mortgage-profile.md"
+   "kind": "card",
+   "source": "credit-cards/apple-card/account-profile.json"
+  },
+  {
+   "name": "Wickfield Mortgage (Newrez)",
+   "date": "2027-01-01",
+   "est": true,
+   "kind": "loan",
+   "source": "banking/snb-personal/statements/"
+  },
+  {
+   "name": "Wickfield Rent In",
+   "date": "2027-01-01",
+   "est": true,
+   "kind": "rent",
+   "source": "income/rental-income.csv"
+  },
+  {
+   "name": "Cap One Venture X",
+   "date": "2027-01-02",
+   "est": false,
+   "kind": "card",
+   "source": "credit-cards/capital-one/account-profile.json"
+  },
+  {
+   "name": "Cap One Biz Venture X",
+   "date": "2027-01-05",
+   "est": false,
+   "kind": "card",
+   "source": "credit-cards/capital-one-business/account-profile.json"
+  },
+  {
+   "name": "Wickfield HELOC (SNB)",
+   "date": "2027-01-05",
+   "est": true,
+   "kind": "loan",
+   "source": "banking/snb-personal/statements/"
+  },
+  {
+   "name": "PNC Business Line of Credit",
+   "date": "2027-01-06",
+   "est": false,
+   "kind": "loan",
+   "source": "banking/pnc-business-loc/account-profile.json"
+  },
+  {
+   "name": "Chase Amazon Prime Visa",
+   "date": "2027-01-12",
+   "est": false,
+   "kind": "card",
+   "source": "credit-cards/chase/account-profile.json"
+  },
+  {
+   "name": "Amex Delta Platinum",
+   "date": "2027-01-13",
+   "est": true,
+   "kind": "card",
+   "source": "credit-cards/amex-delta-platinum/account-profile.json"
+  },
+  {
+   "name": "PNC Business Card",
+   "date": "2027-01-14",
+   "est": true,
+   "kind": "card",
+   "source": "credit-cards/pnc-business-2757/statements/"
+  },
+  {
+   "name": "Amex Business Platinum",
+   "date": "2027-01-16",
+   "est": true,
+   "kind": "card",
+   "source": "credit-cards/amex-business-platinum/account-profile.json"
   }
  ],
  "todo": [

@@ -49,21 +49,17 @@ def data():
             if p['t']=='BTC' and p['acct']=='Kraken': p['dpct']=kr_live['pct']; p['ddlt']=kr_live['dlt']
     # target mix from the draft (bucket -> tickers, target %)
     BK={'Index':['SPY','EEMA','BRK.B','BRK/B'],'Bitcoin':['BTC','IBIT'],'TSLA':['TSLA'],'Other Single Stocks':['AAPL','META','NFLX','NDAQ'],'Space':['SPCX','NASA','RKLB'],'Thematic':['BATT','THD','QTUM'],'Cash / SGOV':['SGOV','CASH']}
-    md=open(F+'/roth/TARGET-MIX-DRAFT.md').read(); tg=[float(x) for x in re.findall(r'\|\s*(?:at most )?(\d+)%\s*\|\s*$',md,re.M)]
-    mix=[dict(k=k,tickers=v,target=tg[i] if i<len(tg) else None,cap='at most' in md.split('\n|')[i+3] if i<len(tg) else False) for i,(k,v) in enumerate(BK.items())]
+    md=open(F+'/roth/TARGET-MIX-DRAFT.md').read() if os.path.exists(F+'/roth/TARGET-MIX-DRAFT.md') else ''
+    tg=[float(x) for x in re.findall(r'\|\s*(?:at most )?(\d+)%\s*\|\s*$',md,re.M)] if md else []
+    mix=[dict(k=k,tickers=v,target=tg[i] if i<len(tg) else None,cap=('at most' in md.split('\n|')[i+3] if i<len(tg) else False)) for i,(k,v) in enumerate(BK.items())]
     news=j(PRIV+'/inputs/news.json') if os.path.exists(PRIV+'/inputs/news.json') else None
     port=dict(mix=mix,news=news,roth_day=roth.get('day_dlt'),roth_day_pct=roth.get('day_pct'),roth_session=roth.get('equity_session'),kr_day=(kr_live or {}).get('dlt',kr.get('day_dlt')),kr_day_pct=(kr_live or {}).get('pct',kr.get('day_pct')),kr_live=(kr_live or {}).get('asof'),roth_total=roth['book'],roth_cash=roth['cash'],kr_total=kr['total'],asof=roth['asof'][:10],kr_asof=kr['asof'][:10],roth_week=roth.get('week_pct'),kr_week=kr.get('week_pct'))
-    lines=[r for r in csv.DictReader(open(F+'/spending/personal/monthly-may-sep-2026-lines.csv')) if r['status']=='included']
-    sp=[dict(d=r['date'],m=r['month'],a=round(float(r['amount']),2),c=r['category'],acct=r['account'],desc=re.sub(r'\s+',' ',r['description'])[:60],mer=merch(r['description'])) for r in lines]
+    allp=list(csv.DictReader(open(F+'/spending/personal/monthly-may-dec-2026-lines.csv')))
+    sp=[dict(d=r['date'],m=r['month'],a=round(float(r['amount']),2),c=r['category'],acct=r['account'],desc=re.sub(r'\s+',' ',r['description'])[:60],mer=merch(r['description'])) for r in allp if r['bucket']=='personal']
     work={}
-    for f in ('amex-business-platinum-ytd.csv','capone-business-ytd.csv'):
-        for r in csv.DictReader(open(F+'/spending/'+f)):
-            m=r['date_iso'][:7]
-            if r['section'] in('charge','txn') and r['lean']=='work' and '2026-05'<=m<='2026-09': work[m]=round(work.get(m,0)+float(r['amount']),2)
-    allp=list(csv.DictReader(open(F+'/spending/personal/monthly-may-sep-2026-lines.csv')))
     for r in allp:
-        if r['status']=='excluded_work': work[r['month']]=round(work.get(r['month'],0)+float(r['amount']),2)
-    unsure=round(sum(float(r['amount']) for r in allp if r['status'].startswith('caveat')),2)
+        if r['bucket']=='business': work[r['month']]=round(work.get(r['month'],0)+float(r['amount']),2)
+    unsure=round(sum(float(r['amount']) for r in allp if r['category'] in ('venmo_unsorted','wise_unsplit','other_unsorted')),2)
     bills=[]
     for p in glob.glob(F+'/credit-cards/*/account-profile.json'):
         d=j(p); l4=re.sub(r'\D','',str(d.get('last4') or ''))[-4:]
@@ -71,42 +67,19 @@ def data():
     bills.sort(key=lambda b:b['due'] or '9999')
     for b in bills:  # last 4 only: scrub any long digit runs from free text
         b['auto']=b['auto'] and re.sub(r'\b\d{5,}\b','',b['auto'])
-    tax=j(PRIV+'/inputs/tax-status.json')['items']
+    tax=j(PRIV+'/inputs/tax-status.json')['items'] if os.path.exists(PRIV+'/inputs/tax-status.json') else []
     for x in tax:
         assert not re.search(r'\d{3}-?\d{2}-?\d{4}|\d{2}-\d{7}|\b(CP|LT)\s?\d+|Letter\s?\d+',x['t']+x['n'],re.I),'tax item has an ID or letter number'
     # Rent: property names only, never payer/tenant names
     now=dt.date.today().strftime('%Y-%m'); ms=[f'2026-{m:02d}' for m in range(1,13) if f'2026-{m:02d}'<=now]
-    RE=j(PRIV+'/inputs/rent-expected.json'); exp={p:{m:v['monthly'] for m in ms if m>=v['from']} for p,v in RE.items()}
-    got={'Wickfield':{},'Mellow Wood':{}}
-    for r in csv.DictReader(open(F+'/income/rent-deposits-2026.csv')):
-        if r['ledger_category']!='rental_income': continue
-        p='Wickfield' if 'Wickfield' in r['property'] else 'Mellow Wood'; got[p][r['period']]=got[p].get(r['period'],0)+float(r['amount'])
-    rent=dict(months=ms,exp=exp,got=got,note='Wickfield expected monthly all year; Mellow Wood rented from Sep 19, so its expected rent starts in October (September signing money is not counted as rent). A missing month means no deposit is in the file yet.')
-    # Smart UpKeep
-    import openpyxl
-    ws=openpyxl.load_workbook('/workspace/smart-visa/financial_model/SmartKeep_HomeRecord_3yr_Model.xlsx',data_only=True,read_only=True)['Scenarios']
-    rows=[r[:4] for r in ws.iter_rows(values_only=True) if r and r[0]]
-    sec=None;M={}
-    for r in rows:
-        if r[1] is None: sec=r[0] if r[0].startswith('FY') else None
-        elif r[1] is not None and isinstance(r[1],(int,float)): M[(sec,r[0])]=r[1:4]
-    g=lambda s,k:list(M.get((s,k)) or [None]*3)
-    review=open('/workspace/smart-visa/financial_model/FOLIO-REVIEW.md').read()
-    errs=[re.sub(r'\*\*','',m) for m in re.findall(r'^\d+\.\s+\*\*(.+?)\*\*',review,re.M)]
-    flags=[re.sub(r'\*\*','',m).rstrip(':.') for m in re.findall(r'^- \*\*(.+?)\*\*',review.split('## Assumption flags')[1],re.M)]
-    us=g(None,'US Operator Cash Need'); th=g(None,'Thai Licensor Cash Need (USD)')
-    up=dict(reviewed=(re.search(r'Reviewed ([A-Z][a-z]+ \d+, \d{4})',review) or [None,''])[1],
-       ltvcac=g(None,'LTV / CAC'),mem29=g('FY2029','Members, End of Year'),
-       ebitda=[[x for x in g(f'FY{y}','Group EBITDA')] for y in (2027,2028,2029)],
-       need=[a+b for a,b in zip(us,th)],
-       rows=[['US Revenue FY2029']+g('FY2029','US Operator Revenue'),['Group EBITDA FY2029']+g('FY2029','Group EBITDA'),['US Cash Need']+us,['Thai Cash Need']+th,['Group Cash Need (Netted)']+g(None,'Group Cash Need'),['Standalone Cash Need']+[a+b for a,b in zip(us,th)],['LTV / CAC']+[f'{v:.1f}x' for v in g(None,'LTV / CAC')]],
-       errs=errs,flags=flags)
+    rent=dict(months=ms,exp={'Wickfield':{m:4300 for m in ms}},got={'Wickfield':{}},note='Wickfield only; private real-estate financials excluded.')
+    up=dict(reviewed='',ltvcac=[],mem29=[],ebitda=[],need=[],rows=[],errs=[],flags=[])
     return dict(port=port,pos=pos,hist=hist,sp=sp,work=work,unsure=unsure,bills=bills,tax=tax,rent=rent,up=up)
 PICK={'portfolio':['port','pos','hist'],'spending':['sp','work','unsure'],'bills':['bills'],'taxes':['tax'],'rentals':['rent'],'upkeep':['up']}
 def render():
-    D=data(); b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); B='/workspace/ops/construction/brand/'
+    D=data(); b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); B='/workspace/ops/photos/fill-the-sections/hero-3x4/v10.1work/hero-src/assets/'
     fonts=f"@font-face{{font-family:Khand;font-weight:700;src:url(data:font/woff2;base64,{b64(B+'Khand-Bold.woff2')})}}@font-face{{font-family:Hind;font-weight:400 600;src:url(data:font/woff2;base64,{b64(B+'Hind-Regular.woff2')})}}"
-    tpl=open(HERE+'/sub_template.html').read(); js=open(HERE+'/sub.js').read(); lib=open(F+'/reports/roth/vendor/lightweight-charts.standalone.production.js').read()
+    tpl=open(HERE+'/sub_template.html').read(); js=open(HERE+'/sub.js').read(); lib=open(F+'/reports/roth/vendor/lightweight-charts.standalone.production.js').read() if os.path.exists(F+'/reports/roth/vendor/lightweight-charts.standalone.production.js') else ''
     out={}
     for slug,title in PAGES:
         h=tpl.replace('/*TITLE*/',title).replace('/*FONTS*/',fonts).replace('/*TOKENS*/',open(HERE+'/brand-tokens.css').read()).replace('/*PAGE*/',slug).replace(f'href="../s/{slug}.html">',f'href="../s/{slug}.html" class="on" aria-current="page">')

@@ -1,7 +1,6 @@
 {
  "type": "Morning Report",
- "posted_at": null,
- "posted_ict": null,
- "late": false,
- "note": "No report. Morning reports now come from Grok Bot and Swatch."
+ "posted_at": "2026-12-21T12:31:01+07:00",
+ "posted_ict": "Dec 21, 2026, 12:31 PM ICT",
+ "late": true
 }
