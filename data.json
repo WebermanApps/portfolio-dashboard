@@ -1,6 +1,6 @@
 {
- "updated": "Dec 21, 2026, 12:31 PM ICT",
- "status": "Active (Folio). Bank and card statements are complete Aug through mid-Dec 2026; spending categorized with Pre-Move (US) vs. Thailand split; portfolio valued at Fri Dec 18 close.",
+ "updated": "Dec 21, 2026, 12:48 PM ICT",
+ "status": "Active (Folio). Bank and card statements are complete Aug through mid-Dec 2026; Machan answers applied to spending (Aug 1 cutoff, car as one-time asset, Venmo sorted); portfolio valued at Fri Dec 18 close.",
  "lanes": [
   {
    "name": "Portfolio",
@@ -47,15 +47,11 @@
  ],
  "open": [
   {
-   "t": "Confirm Pre-Move (US) to Thailand cutoff date (set to Jul 28, 2026)",
-   "s": "Waiting on Max"
-  },
-  {
-   "t": "Review large items (Wise car purchase, PNC LOC draws, Venmo payees)",
-   "s": "Waiting on Max"
-  },
-  {
    "t": "Upload fresh Schwab Roth CSV and Kraken screenshot to update unit counts",
+   "s": "Waiting on Max"
+  },
+  {
+   "t": "Sort remaining items: Oct 1 Venmo, Consumers Energy split, lawn, pest and cleaning charges",
    "s": "Waiting on Max"
   },
   {
@@ -68,6 +64,7 @@
   }
  ],
  "recent": [
+  "Dec 21: Applied Machan category answers to spending ledger, Finance Review and dashboard sources",
   "Dec 21: Updated Finance Review (Dec 18 close + May\u2013mid-Dec categorized spending) and Folio Dashboard",
   "Dec 21: Filed Chase Amazon Prime Visa Nov 16 \u2013 Dec 15 (completes Oct/Nov bank & card coverage)",
   "Dec 16: Filed all missing Aug \u2013 mid-Dec bank and card statements (September fully complete)",
