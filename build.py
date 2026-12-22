@@ -25,7 +25,7 @@ if not rt.startswith('Fresh Start'):
     rt=rt.replace('Evening Report','Morning Report')
     if 'Morning Report' not in rt and not rt.startswith('Fresh Start'): rt='Morning Report'
 RI=d.get('report',{}).get('morning',[])
-TI={'Portfolio':('s/portfolio.html','chart'),'Spending':('s/spending.html','receipt'),'Finance Review':('https://github.com/WebermanApps/finance-review','doc')}
+TI={'Portfolio':('s/portfolio.html','chart'),'Spending':('s/spending.html','receipt'),'Finance Review':('finance-review.html','doc')}
 def tileurl(x):
     for k,(u,i) in TI.items():
         if x.split(':',1)[1].strip().lower().startswith(k.lower()+' ') or k.lower() in x.lower()[:40]: return k,(u+'?v='+V if u.startswith('s/') else u),i
@@ -54,7 +54,7 @@ rou=''  # R65: Routines now render from routines.json via the shared kit compone
 # R65 routines.json (names, groups, ICT schedules only; no figures, no secrets)
 json.dump({'updated':datetime.datetime.now().strftime('%Y-%m-%d %H:%M ICT'),'routines':[{k:r[k] for k in ('name','group','schedule_plain','status','last_run') if r.get(k)} for r in d['routines']]},open('routines.json','w'),indent=1)
 lnk=''.join(f'<a class="link mw-hover" href="{e(l["u"])}" target="_blank" rel="noopener">{ic("lock")}<span><b>{e(l["n"])}</b><br><small>{e(l["l"])}</small></span></a>' for l in d['links'])
-MY=[('Portfolio',f's/portfolio.html?v={V}','chart','Private'),('Spending',f's/spending.html?v={V}','receipt','Private'),('Finance Review','https://github.com/WebermanApps/finance-review','doc','Private Repo')]
+MY=[('Portfolio',f's/portfolio.html?v={V}','chart','Private'),('Spending',f's/spending.html?v={V}','receipt','Private'),('Finance Review',f'finance-review.html?v={V}','doc','Private')]
 myapps=''.join(f'<a class="app mw-hover" href="{e(u)}">{ic(i)}<b>{e(n)}</b><small>{e(s)}</small></a>' for n,u,i,s in MY)
 # R63: pin unfinished decks at top (newest first). Finished = submitted/done.
 DONE={'submitted','done','finished'}

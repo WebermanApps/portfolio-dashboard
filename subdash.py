@@ -26,18 +26,19 @@ def data():
             t=r['ticker']; pos.append(dict(acct=src,t=t,qty=r['qty'],price=r['price'],value=r['value'],cost=r.get('cost_basis'),gl=r.get('gl_dlt'),glp=r.get('gl_pct'),d7=r.get('pct_7d'),d30=r.get('pct_30d')))
             o=ph.get(alias(t),{}).get('ohlcv')
             if o: hist[t]=[[x[0]]+[round(v,6) for v in x[1:5]] for x in o]
-    # live Kraken refresh (public ticker); equities stay at the latest completed US session close
+    # Kraken stays at the verified Fri Dec 18, 2026 close from kraken-slide-data.json (no live refresh; Dec 22 2026 doc audit)
     kr_live=None
-    try:
-        import urllib.request
-        tk=json.load(urllib.request.urlopen('https://api.kraken.com/0/public/Ticker?pair=XBTUSD',timeout=10))['result']['XXBTZUSD']
-        last,op=float(tk['c'][0]),float(tk['o'])
-        for p in pos:
-            if p['acct']=='Kraken' and p['t']=='BTC':
-                old=p['value']; p['price']=last; p['value']=round(p['qty']*last,2)
-                if p['cost']: p['gl']=round(p['value']-p['cost'],2); p['glp']=round(p['gl']/p['cost']*100,2)
-                kr['total']=round(kr['total']-old+p['value'],2); kr_live=dict(dlt=round(p['qty']*(last-op),2),pct=round((last/op-1)*100,2),asof=dt.datetime.now().strftime('%Y-%m-%d %H:%M ICT'))
-    except Exception as ex: kr_live=None
+    if False:
+      try:
+          import urllib.request
+          tk=json.load(urllib.request.urlopen('https://api.kraken.com/0/public/Ticker?pair=XBTUSD',timeout=10))['result']['XXBTZUSD']
+          last,op=float(tk['c'][0]),float(tk['o'])
+          for p in pos:
+              if p['acct']=='Kraken' and p['t']=='BTC':
+                  old=p['value']; p['price']=last; p['value']=round(p['qty']*last,2)
+                  if p['cost']: p['gl']=round(p['value']-p['cost'],2); p['glp']=round(p['gl']/p['cost']*100,2)
+                  kr['total']=round(kr['total']-old+p['value'],2); kr_live=dict(dlt=round(p['qty']*(last-op),2),pct=round((last/op-1)*100,2),asof=dt.datetime.now().strftime('%Y-%m-%d %H:%M ICT'))
+      except Exception as ex: kr_live=None
     for r in roth['rows']:
         for p in pos:
             if p['acct']=='Roth IRA' and p['t']==r['ticker']: p['dpct']=r.get('pct'); p['ddlt']=r.get('dlt')
@@ -53,9 +54,20 @@ def data():
     tg=[float(x) for x in re.findall(r'\|\s*(?:at most )?(\d+)%\s*\|\s*$',md,re.M)] if md else []
     mix=[dict(k=k,tickers=v,target=tg[i] if i<len(tg) else None,cap=('at most' in md.split('\n|')[i+3] if i<len(tg) else False)) for i,(k,v) in enumerate(BK.items())]
     news=j(PRIV+'/inputs/news.json') if os.path.exists(PRIV+'/inputs/news.json') else None
-    port=dict(mix=mix,news=news,roth_day=roth.get('day_dlt'),roth_day_pct=roth.get('day_pct'),roth_session=roth.get('equity_session'),kr_day=(kr_live or {}).get('dlt',kr.get('day_dlt')),kr_day_pct=(kr_live or {}).get('pct',kr.get('day_pct')),kr_live=(kr_live or {}).get('asof'),roth_total=roth['book'],roth_cash=roth['cash'],kr_total=kr['total'],asof=roth['asof'][:10],kr_asof=kr['asof'][:10],roth_week=roth.get('week_pct'),kr_week=kr.get('week_pct'))
+    port=dict(mix=mix,news=news,roth_day=roth.get('day_dlt'),roth_day_pct=roth.get('day_pct'),roth_session=roth.get('equity_session') or 'Fri Dec 18',kr_day=(kr_live or {}).get('dlt',kr.get('day_dlt')),kr_day_pct=(kr_live or {}).get('pct',kr.get('day_pct')),kr_live=(kr_live or {}).get('asof'),roth_total=roth['book'],roth_cash=roth['cash'],kr_total=kr['total'],asof=roth['asof'][:10],kr_asof=kr['asof'][:10],roth_week=roth.get('week_pct'),kr_week=kr.get('week_pct'))
     allp=list(csv.DictReader(open(F+'/spending/personal/monthly-may-dec-2026-lines.csv')))
-    sp=[dict(d=r['date'],m=r['month'],a=round(float(r['amount']),2),c=r['category'],acct=r['account'],desc=re.sub(r'\s+',' ',r['description'])[:60],mer=merch(r['description'])) for r in allp if r['bucket']=='personal']
+    sp=[dict(d=r['date'],m=r['month'],a=round(float(r['amount']),2),c=r['category'],e=r['era'],acct=r['account'],desc=re.sub(r'\s+',' ',r['description'])[:60],mer=merch(r['description'])) for r in allp if r['bucket']=='personal']
+    bsum=lambda b:round(sum(float(r['amount']) for r in allp if r['bucket']==b),2)
+    buckets=dict(personal=bsum('personal'),business=bsum('business'),real_estate=bsum('real_estate'),one_time_asset=bsum('one_time_asset'),needs_split=bsum('needs_split'),
+        pre_move=round(sum(float(r['amount']) for r in allp if r['bucket']=='personal' and r['era']=='pre_move'),2),
+        thailand=round(sum(float(r['amount']) for r in allp if r['bucket']=='personal' and r['era']=='thailand'),2))
+    loc=[]
+    for lp in sorted(glob.glob(F+'/banking/pnc-business-loc/statements/pnc-business-loc-2026-*_to_*.txt')):
+        txt=open(lp,errors='replace').read(); per=re.search(r'period (\d{2}/\d{2}/\d{2,4}) to (\d{2}/\d{2}/\d{2,4})',txt)
+        def amt(lbl,txt=txt):
+            m=re.search(re.escape(lbl)+r'\s+\$([\d,]+\.\d{2})',txt); return float(m.group(1).replace('$','').replace(',','')) if m else None
+        loc.append(dict(period=(per.group(1)+' - '+per.group(2)) if per else os.path.basename(lp),prev=amt('Previous Balance'),adv=amt('Advances and Other Debits'),pay=amt('Payments'),intr=amt('Interest Charged'),end=amt('New Balance')))
+    buckets['loc']=loc
     work={}
     for r in allp:
         if r['bucket']=='business': work[r['month']]=round(work.get(r['month'],0)+float(r['amount']),2)
@@ -74,8 +86,8 @@ def data():
     now=dt.date.today().strftime('%Y-%m'); ms=[f'2026-{m:02d}' for m in range(1,13) if f'2026-{m:02d}'<=now]
     rent=dict(months=ms,exp={'Wickfield':{m:4300 for m in ms}},got={'Wickfield':{}},note='Wickfield only; private real-estate financials excluded.')
     up=dict(reviewed='',ltvcac=[],mem29=[],ebitda=[],need=[],rows=[],errs=[],flags=[])
-    return dict(port=port,pos=pos,hist=hist,sp=sp,work=work,unsure=unsure,bills=bills,tax=tax,rent=rent,up=up)
-PICK={'portfolio':['port','pos','hist'],'spending':['sp','work','unsure'],'bills':['bills'],'taxes':['tax'],'rentals':['rent'],'upkeep':['up']}
+    return dict(port=port,pos=pos,hist=hist,sp=sp,work=work,unsure=unsure,buckets=buckets,bills=bills,tax=tax,rent=rent,up=up)
+PICK={'portfolio':['port','pos','hist'],'spending':['sp','work','unsure','buckets'],'bills':['bills'],'taxes':['tax'],'rentals':['rent'],'upkeep':['up']}
 def render():
     D=data(); b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); B='/workspace/ops/photos/fill-the-sections/hero-3x4/v10.1work/hero-src/assets/'
     fonts=f"@font-face{{font-family:Khand;font-weight:700;src:url(data:font/woff2;base64,{b64(B+'Khand-Bold.woff2')})}}@font-face{{font-family:Hind;font-weight:400 600;src:url(data:font/woff2;base64,{b64(B+'Hind-Regular.woff2')})}}"
