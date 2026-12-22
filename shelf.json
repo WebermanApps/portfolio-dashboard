@@ -1,93 +1,12 @@
 {
- "agent": "portfolio",
- "updated": "2026-10-17T09:55:08+07:00",
- "decks": [],
- "pinned": [],
- "done": [],
- "unlisted": [
-  {
-   "id": "folio-dashboard-2",
-   "name": "Dashboard Details",
-   "url": "https://webermanapps.github.io/style-swipe/folio-dashboard-details-vxmzcb/",
-   "total": 20,
-   "topic": "dashboards",
-   "tag": "Dashboard",
-   "added": "2026-10-14T20:16:17+07:00",
-   "blurb": "20 cards, board layout and section details",
-   "unlisted_from": "decks",
-   "unlisted_note": "Dashboard deck unlisted (Max Oct 16 2026 23:19 ICT: no dashboard decks unless he asks). Deck files/pages/votes kept."
-  },
-  {
-   "id": "portfolio-markets-portfolio-and-markets-deck",
-   "name": "Portfolio And Markets",
-   "url": "https://webermanapps.github.io/style-swipe/portfolio-markets-portfolio-and-markets-deck-hgqzmf/",
-   "total": 20,
-   "topic": "portfolio-markets",
-   "source": "/workspace/ops/folio/dashboard/shelf-sources/portfolio-markets.json",
-   "added": "2026-10-14T20:18:31+07:00",
-   "tag": "Markets",
-   "blurb": "20 cards, ready now",
-   "unlisted_at": "2026-10-17T08:05:35+07:00",
-   "split_into": [
-    "portfolio-markets-portfolio-and-markets-deck-target-mix",
-    "portfolio-markets-portfolio-and-markets-deck-price-refresh"
-   ],
-   "note": "R86 (Max Oct 17 2026 07:50 ICT): unanswered 20-pick deck split into two 10-pick decks; original unlisted (page, file and any votes kept)"
-  },
-  {
-   "id": "portfolio-spending-spending-deck",
-   "name": "Spending Habits",
-   "url": "https://webermanapps.github.io/style-swipe/portfolio-spending-spending-deck-llxfrp/",
-   "total": 20,
-   "topic": "portfolio-spending",
-   "source": "/workspace/ops/folio/dashboard/shelf-sources/spending.json",
-   "added": "2026-10-14T20:18:31+07:00",
-   "tag": "Spending",
-   "blurb": "20 cards, ready now",
-   "unlisted_at": "2026-10-17T08:05:35+07:00",
-   "split_into": [
-    "portfolio-spending-spending-deck-spending-categories",
-    "portfolio-spending-spending-deck-bills-due"
-   ],
-   "note": "R86 (Max Oct 17 2026 07:50 ICT): unanswered 20-pick deck split into two 10-pick decks; original unlisted (page, file and any votes kept)"
-  },
-  {
-   "id": "portfolio-thumbnail-thumbnail-deck",
-   "name": "Thumbnail Options",
-   "url": "https://webermanapps.github.io/style-swipe/portfolio-thumbnail-thumbnail-deck-qxl4vg/",
-   "total": 20,
-   "topic": "portfolio-thumbnail",
-   "source": "/workspace/ops/folio/dashboard/shelf-sources/thumbnail.json",
-   "added": "2026-10-14T20:18:32+07:00",
-   "tag": "Thumbnail",
-   "blurb": "20 cards, ready now",
-   "unlisted_at": "2026-10-17T08:05:35+07:00",
-   "split_into": [
-    "portfolio-thumbnail-thumbnail-deck-layout-chart-placement",
-    "portfolio-thumbnail-thumbnail-deck-badge-or-full-line-tip"
-   ],
-   "note": "R86 (Max Oct 17 2026 07:50 ICT): unanswered 20-pick deck split into two 10-pick decks; original unlisted (page, file and any votes kept)"
-  },
-  {
-   "id": "portfolio-taxes-taxes-and-money-habits-deck",
-   "name": "Taxes And Money Habits",
-   "url": "https://webermanapps.github.io/style-swipe/portfolio-taxes-taxes-and-money-habits-deck-ak99mf/",
-   "total": 20,
-   "topic": "portfolio-taxes",
-   "source": "/workspace/ops/folio/dashboard/shelf-sources/taxes-habits.json",
-   "added": "2026-10-14T20:18:32+07:00",
-   "tag": "Taxes",
-   "blurb": "20 cards, ready now",
-   "unlisted_at": "2026-10-17T08:05:35+07:00",
-   "split_into": [
-    "portfolio-taxes-taxes-and-money-habits-deck-cost-basis-ask",
-    "portfolio-taxes-taxes-and-money-habits-deck-cpa-reply-tracker"
-   ],
-   "note": "R86 (Max Oct 17 2026 07:50 ICT): unanswered 20-pick deck split into two 10-pick decks; original unlisted (page, file and any votes kept)"
-  }
- ],
- "cap": 10,
- "cap_note": "R86 (Max Oct 17 2026 07:50 ICT): every shelf shows up to 10 decks (pinned included), 10 picks per deck; in-progress first, done last (kit deck-shelf.js sort)",
- "held": [],
- "queued": []
+  "agent": "portfolio",
+  "updated": "2026-12-22T13:05:00+07:00",
+  "decks": [],
+  "pinned": [],
+  "done": [],
+  "unlisted": [],
+  "cap": 10,
+  "cap_note": "R86 (Max Oct 17 2026 07:50 ICT): every shelf shows up to 10 decks (pinned included), 10 picks per deck; in-progress first, done last (kit deck-shelf.js sort)",
+  "held": [],
+  "queued": []
 }
