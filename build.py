@@ -54,7 +54,7 @@ rou=''  # R65: Routines now render from routines.json via the shared kit compone
 # R65 routines.json (names, groups, ICT schedules only; no figures, no secrets)
 json.dump({'updated':datetime.datetime.now().strftime('%Y-%m-%d %H:%M ICT'),'routines':[{k:r[k] for k in ('name','group','schedule_plain','status','last_run') if r.get(k)} for r in d['routines']]},open('routines.json','w'),indent=1)
 lnk=''.join(f'<a class="link mw-hover" href="{e(l["u"])}" target="_blank" rel="noopener">{ic("lock")}<span><b>{e(l["n"])}</b><br><small>{e(l["l"])}</small></span></a>' for l in d['links'])
-MY=[('Portfolio',f's/portfolio.html?v={V}','chart','Private'),('Spending',f's/spending.html?v={V}','receipt','Private'),('Finance Review',f'finance-review.html?v={V}','doc','Private')]
+MY=[('Portfolio',f's/portfolio.html?v={V}','chart','Private'),('Spending',f's/spending.html?v={V}','receipt','Private'),('Finance Review',f'finance-review.html?v={V}','doc','Private'),('Category Review','category-review.html','doc','Private')]
 myapps=''.join(f'<a class="app mw-hover" href="{e(u)}">{ic(i)}<b>{e(n)}</b><small>{e(s)}</small></a>' for n,u,i,s in MY)
 # R63: pin unfinished decks at top (newest first). Finished = submitted/done.
 DONE={'submitted','done','finished'}
